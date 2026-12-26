@@ -6,6 +6,7 @@ relative .md links. Each page becomes a <section>; KaTeX renders the math.
 
     python3 tools/build_preview.py docs/src docs/make.jl preview/index.html
 """
+import base64
 import html
 import re
 import subprocess
@@ -82,6 +83,18 @@ def convert(md, here):
         return re.sub(r"``(.+?)``", lambda m: "$" + m.group(1) + "$", segment)
     parts = re.split(r"(```[\s\S]*?```)", text)
     text = "".join(p if p.startswith("```") else inline(p) for p in parts)
+
+    # local images -> data URIs, so the preview is one self-contained page
+    def image(m):
+        alt, target = m.group(1), m.group(2)
+        if target.startswith(("http", "data:")):
+            return m.group(0)
+        f = (SRC / Path(here).parent / target).resolve()
+        mime = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg"}.get(f.suffix.lower())
+        if not mime or not f.is_file() or SRC.resolve() not in f.parents:
+            return m.group(0)
+        return f"![{alt}](data:{mime};base64,{base64.b64encode(f.read_bytes()).decode()})"
+    text = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", image, text)
 
     # relative links to other pages
     def link(m):

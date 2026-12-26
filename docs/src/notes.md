@@ -27,8 +27,12 @@ The text versions of the iDFT letter, the SC-iDFT manuscript and SI, and the pro
 
 ## Values that could not be recovered
 
-- The intrinsic pK of PAA and of PMA, and the extra nearest-neighbour repulsion for PMA, in the iDFT letter.
-- The ``\mathrm{p}K_a`` and parameter values written as symbols in the SC-iDFT manuscript (for example the PAA parameters "with ... and ...").
+- The intrinsic pK of PAA and of PMA, and the extra nearest-neighbour term for PMA, in the iDFT letter. Candidates from the open-access copy of the Soft Matter 2021 fits are on the [brush page](guide/brush.md) (PAA pK 5.22; PMA pK 4.47 with a racemic pair term of −4.53 ``k_BT``); they still need checking against the letter.
+- **Settled since:** the SC-iDFT values written as symbols (PAA pK 4.756, segment diameter 5.0 Å, 0.10 and 1.00 chains/nm², 10 mM) come from that paper's open-access copy, and the topical review's ``\mathrm{p}K_a`` is 4.0, confirmed by its figure data.
+
+## Figure data
+
+The topical review's Figs. 6 and 7 are stored as data in `validation/data/` (see its README). Of the files supplied, three were duplicates, one lost its first row and the nested `data_files.zip` could not be opened. The density-profile columns are taken as pH 2.0, 6.5 and 11.0 at 5.0 mM from the review's caption; the plotting notebook labels them "Monomer 1–3".
 
 ## Points in the code worth checking
 

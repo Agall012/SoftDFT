@@ -1,0 +1,25 @@
+name: Validation data
+
+on:
+  push:
+    branches: [main]
+    paths: ['validation/**', '.github/workflows/ValidationData.yml']
+  pull_request:
+    paths: ['validation/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check reference data
+        run: python validation/scripts/check_data.py
+      - name: Reference metrics
+        run: python validation/scripts/compare_titration.py --reference

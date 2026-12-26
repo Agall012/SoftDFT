@@ -1,6 +1,6 @@
 # Validation against published results
 
-These are the benchmarks that the method papers report. They set what SoftDFT and SoftMC should reproduce, and they are the natural first entries of the regression gallery planned in the [Roadmap](../roadmap.md). Figures are described in words; numerical data is not reproduced here.
+These are the benchmarks that the method papers report. They set what SoftDFT and SoftMC should reproduce, and they are the natural first entries of the regression gallery planned in the [Roadmap](../roadmap.md). The letter and SC-iDFT figures are described in words. The topical review's brush figures are reproduced from the author's data.
 
 ## iDFT against experiment: PAA brush (letter, Fig. 1)
 
@@ -15,12 +15,42 @@ These are the benchmarks that the method papers report. They set what SoftDFT an
 
 ## iDFT against simulation (topical review, Figs. 6–7)
 
-A polyacid brush (``N=25``, freely jointed tangent spheres, segment diameter 0.355 nm; the review fixes a parameter at 4.0 whose symbol was lost, most likely ``\mathrm{p}K_a``) compared with Grand-Reaction Monte Carlo combined with molecular dynamics (soft repulsion, FENE bonds):
+A polyacid brush (``N=25``, freely jointed tangent spheres, segment diameter 0.355 nm, ``\mathrm{p}K_a=4.0``) on an uncharged wall in NaCl, compared with grand-reaction Monte Carlo combined with molecular dynamics (GRxMC; soft repulsion, FENE bonds). The curves below are drawn from the author's figure data, stored in the repository under `validation/data/` with a manifest and a [README](https://github.com/Agall012/SoftDFT/tree/main/validation).
 
-- At **high grafting density**, iDFT matches the simulated degree of ionization nearly quantitatively over the whole pH range at three salt concentrations. A version without intrachain correlations deviates systematically and agrees only at low ionization.
-- At **low grafting density**, iDFT's titration curve is steeper than the simulation's: the nearest-neighbour closure misses long-range intrachain repulsion when there is too little charge in the brush to screen it.
-- **Density profiles**: iDFT brushes are slightly thinner than simulated, close for the neutral brush (pH 2) and increasingly so as charge grows (pH 6.5 and 11), for the same reason, plus the missing self-avoidance.
+![Degree of ionization against pH at 0.79 and 0.079 chains/nm² for 0.05, 5.0 and 500 mM NaCl: iDFT with and without the intrachain term against GRxMC](../assets/review_titration.svg)
+
+- At **high grafting density**, iDFT with ``F^{\mathrm{ch}}`` matches the simulated ionization over the whole pH range at every salt. Without ``F^{\mathrm{ch}}`` the curve shifts to lower pH by about 0.3 units and agrees only at low ionization.
+- At **low grafting density**, iDFT reaches half ionization about 0.35 pH units before the simulation. The review attributes this to the nearest-neighbour closure, which misses long-range intrachain repulsion when there is too little charge in the brush to screen it. Dropping ``F^{\mathrm{ch}}`` nearly triples the error.
+
+The table gives the pH at half ionization and the root-mean-square difference in ``\alpha`` from GRxMC at the GRxMC points, computed by `validation/scripts/compare_titration.py --reference`.
+
+| Grafting (chains/nm²) | NaCl (mM) | pH at ``\alpha=0.5``: iDFT with ``F^{\mathrm{ch}}`` | without | GRxMC | RMS ``\Delta\alpha``: with | without |
+|---|---|---|---|---|---|---|
+| 0.79 | 0.05 | 8.83 | 8.56 | 8.87 | 0.008 | 0.058 |
+| 0.79 | 5.0 | 6.92 | 6.62 | 6.97 | 0.009 | 0.064 |
+| 0.79 | 500 | 5.08 | 4.79 | 5.13 | 0.009 | 0.064 |
+| 0.079 | 0.05 | 8.03 | 7.55 | 8.37 | 0.051 | 0.143 |
+| 0.079 | 5.0 | 6.08 | 5.58 | 6.44 | 0.055 | 0.150 |
+| 0.079 | 500 | 4.43 | 4.00 | 4.76 | 0.054 | 0.143 |
+
+The data also cover 0.01, 1 and 100 mM, with the same pattern.
+
+![Segment concentration against distance from the wall at 5.0 mM and pH 2.0, 6.5 and 11.0, iDFT against GRxMC, at 0.79 and 0.079 chains/nm²](../assets/review_profiles.svg)
+
+- **Density profiles** at 5.0 mM: iDFT brushes are thinner than simulated. They are close for the nearly neutral brush at pH 2.0 and differ more as charge grows at pH 6.5 and 11.0, for the same reason and because iDFT lacks self-avoidance. iDFT also shows packing layers next to the wall that the soft-repulsion simulation does not.
 - **Cost**: about 5–10 minutes on one CPU core per state point for iDFT, against 12–24 hours on six cores for the simulations.
+
+### Using these data as regression tests
+
+`validation/inputs/` has a SoftDFT input for each figure curve (two grafting densities, three salts, with and without ``F^{\mathrm{ch}}``). Run one with `pac_continuation`, then compare its `summary_brush_alpha.csv` with the reference:
+
+```bash
+python3 validation/scripts/compare_titration.py \
+    --run <output folder>/summary_brush_alpha.csv \
+    --against validation/data/titration/idft_with_Fch_graft0.1975_salt5mM.csv --tol 0.02
+```
+
+The script exits with status 1 when the RMS difference exceeds the tolerance. The inputs assume small ions as large as a segment and a 30 ``l_{sc}`` box, since the review does not state either; if the original runs used other values, a small offset is expected. A CI job (`ValidationData.yml`) checks only that the data files are intact; it does not run SoftDFT.
 
 ## SC-iDFT (SC-iDFT manuscript and proposal)
 

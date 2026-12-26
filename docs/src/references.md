@@ -3,9 +3,9 @@
 ## Method papers
 
 - A. Gallegos, G. M. C. Ong and J. Wu, Ising density functional theory for weak polyelectrolytes with strong coupling of ionization and intrachain correlations, *J. Chem. Phys.* **155**, 241102 (2021).
-- A. Gallegos, M. Müller and J. Wu, Single-chain simulation of Ising density functional theory for weak polyelectrolytes (SC-iDFT).
-- A. Gallegos, R. Lunkad, M. Müller and J. Wu, Ising density functional theory for inhomogeneous weak polyelectrolytes (topical review).
-- A. Gallegos, G. M. C. Ong and J. Wu, Thermodynamic non-ideality in charge regulation of weak polyelectrolytes, *Soft Matter* **17**, 9221 (2021).
+- A. Gallegos, M. Müller and J. Wu, Single-chain simulation of Ising density functional theory for weak polyelectrolytes (SC-iDFT). Open-access copy: [NSF PAR 10539604](https://par.nsf.gov/servlets/purl/10539604).
+- A. Gallegos, R. Lunkad, M. Müller and J. Wu, Ising density functional theory for inhomogeneous weak polyelectrolytes (topical review). Figure data for Figs. 6–7: `validation/data/` in the repository.
+- A. Gallegos, G. M. C. Ong and J. Wu, Thermodynamic non-ideality in charge regulation of weak polyelectrolytes, *Soft Matter* **17**, 9221 (2021). Open-access copy: [NSF PAR 10337802](https://par.nsf.gov/servlets/purl/10337802).
 - A. Gallegos and J. Wu, *J. Chem. Eng. Data* **65**, 5630 (2020).
 
 ## Density functional theory and liquid-state theory
