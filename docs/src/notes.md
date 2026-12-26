@@ -39,6 +39,7 @@ The topical review's Figs. 6 and 7 are stored as data in `validation/data/` (see
 - `get_scmf_fields` (SoftMC) builds the chain field without the ``Z\,e\psi`` term that the iDFT one-body potential includes.
 - The TPT1-MSA bond term in the code is ``-l_BZ'_iZ'_j/\sigma_{ij}``, which equals ``\ln y^{el}-\beta\mu^\infty`` from S39 and S41: the bare Coulomb term cancels, so ``\mu^\infty`` is not applied separately. This is consistent, but it means that turning off `TPT1msa` also removes the nearest-neighbour Coulomb energy.
 - The proposal plans GPLv3; `LICENSE` is MIT.
+- Bulk thermodynamic consistency (`check_gibbs_duhem`, see [Phase equilibria](theory/phase_equilibria.md)): with `bimsa` the pressure does not satisfy ``dP=\sum\rho\,d\mu`` (relative error 1.0 for the polyampholyte of `new_phase.yaml`); with `TPT1msa` and charge regulation it is off by about 2–3 %, and without charge regulation it is exact to ``10^{-8}``. The missing or extra term in `eval_bulk_pressure` (or in the `bimsa` free energy) has not been identified.
 
 ## Items the papers state only in words
 

@@ -10,7 +10,7 @@
 | `iLST(bulk_system::IsingLST)` | `IsingLST` | Re-solves an existing bulk object (after changing a parameter) |
 | `geometry_system(input_file or dataset)` | `CartesianGrid{D}` | Builds the grid and external fields |
 | `iDFT(input_file::String)` | `IsingDFT` | iLST, geometry, `setup_iDFT`, `eval_inhomogeneous` (solve and write analysis) |
-| `phase_equilibria(input_file[, save_file])` | `PhaseEquilibria` | Two-phase coexistence and binodal continuation |
+| `phase_equilibria(input_file[, save_file])` | `PhaseEquilibria` | Two-phase coexistence and binodal to the critical point (`binodal.csv` and `binodal_critical.csv` by default) |
 | `pac_continuation(input_file)` | | Pseudo-arc-length continuation in pH |
 | `pac_continuation_graft(input_file)` | | Continuation in grafting density |
 | `adjust_pH(input; startZ, stopZ, stepZ, out_root)` | | Natural pH sweep with restarts (`routines/adjust_pH.jl`) |
@@ -88,4 +88,18 @@
 
 ### `src/phase_equilibria/`
 
-`setup/setup_peq.jl` builds the coexistence problem; `structures/PhaseEquations.jl` defines its equations (`MuEqual`, `PressureEqual`, `ChargeNeutralityAlpha`, `LeverRule`, …); `evaluation/` solves it by Newton iteration and traces binodals.
+`setup/setup_peq.jl` builds the coexistence problem; `structures/PhaseEquations.jl` defines its equations (`MuEqual`, `PressureEqual`, `ChargeNeutralityAlpha`, `LeverRule`, `LogSeparation`, …); `evaluation/` solves it, traces binodals and tests stability. Main functions:
+
+| Function | Purpose |
+|---|---|
+| `setup_phase_equilibria(dataset)` | Build a `PhaseEquilibria` from a parsed input |
+| `solve_phase_equilibria!(peq)` | Newton / Levenberg–Marquardt with line search and residual homotopy; throws `PhaseEquilibriaConvergenceError` when not converged |
+| `find_coexistence!(peq)` | Non-trivial solution at the input conditions (direct, free-energy descent, separation homotopy) |
+| `trace_binodal!(peq)` | Binodal to the critical point; returns `(points, critical, peq_final)` |
+| `continue_binodal!(peq; ds, nsteps)` | Earlier interface, now calls `trace_binodal!` |
+| `stability_analysis(phase)` | Smallest eigenvalue and softest mode of the constrained Hessian |
+| `check_coexistence_stability(peq)`, `spinodal_along(...)` | Stability of coexisting phases; spinodal on a composition path |
+| `check_gibbs_duhem(phase)` | Thermodynamic consistency of the bulk model |
+| `trace_pSpecies!(dataset, species, values)` | Coexistence along a sequence of pSpecies (pH) values |
+
+See [Phase equilibria](../theory/phase_equilibria.md).
