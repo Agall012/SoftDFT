@@ -1,0 +1,83 @@
+# Edited copy of SoftDFT/phase_input.yaml for the Python phase-equilibria tests.
+# Changes: species Y and Z and the `reactions` section removed (so the
+# polyanion B25 is fully charged).  With these changes the first row of the
+# Julia output binodal_9.csv (julia_binodal_9.csv here) satisfies the
+# coexistence equations to |R| < 1e-8 in the Python port.
+procedure: phase_equilibria
+
+species:
+  - sequence: "BBBBBBBBBBBBBBBBBBBBBBBBB"
+    density: 0.001
+    midpoint_rule: true
+    phase_bias: alpha_rich
+
+  - sequence: "CCCCCCCCCCCCCCCCCCCCCCCCC"
+    density: 0.001
+    midpoint_rule: true
+    phase_bias: alpha_rich
+
+  - sequence: "c"
+    density: 0.01
+    beta: fixed
+
+  - sequence: "a"
+    density: 0.01
+
+phase_equilibria:
+  type: two_phase
+  shared_unknowns:
+    - PsiG
+  pressure_equal: true
+  charge_neutrality_alpha: true
+  charge_neutrality_beta: true
+
+  numerics:
+    max_iter: 1000
+    tol: 1e-5
+
+monomers:
+  A:
+    diameter: 1.0
+    valence: 0.0
+
+  B:
+    diameter: 1.0
+    valence: -1.0
+
+  c:
+    diameter: 1.0
+    valence: 1.0
+
+  a:
+    diameter: 1.0
+    valence: -1.0
+
+  C:
+    diameter: 1.0
+    valence: 1.0
+
+  D:
+    diameter: 1.0
+    valence: 0.0
+
+  Y:
+    diameter: 1.0
+    valence: +1.0
+
+  Z:
+    diameter: 1.0
+    valence: -1.0
+
+system:
+  temperature: 298.15
+  dielectric_constant: 80.0
+
+numerical:
+  damping: 0.05
+  mixing_max: 0.1
+  tole: 1e-6
+
+model:
+  - ideal
+  - TPT1mfmt
+  - TPT1msa

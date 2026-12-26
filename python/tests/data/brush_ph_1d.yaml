@@ -1,0 +1,37 @@
+# Short weak-polyacid brush for the pH-titration test (Python-only test input):
+# 5 segments, 10 l_sc box, bin width 0.05, graft 0.1, NaCl 5 mM, pK 4.
+# Same layout as validation/inputs/review_brush_*.yaml, but without "coul" in
+# the model list (Coulomb is always added through the Poisson solve).
+procedure: iDFT
+
+geometry:
+  coordinate_system: Cartesian
+  dimensions: [10.0]
+  bin_width: [0.05]
+  external_field:
+    hard_walls: {dims: [1]}
+
+species:
+  - sequence: "AAAAA"
+    density: 0.0
+    fixed: {density: 0.1, segment: [1], position: ["left"]}
+  - {sequence: "c", concentration: 0.005, adjustable: true}
+  - {sequence: "a", concentration: 0.005, adjustable: true}
+  - {sequence: "Y", pSpecies: 4.0}
+  - {sequence: "Z"}
+
+reactions:
+  - {species: ["A", "Y", "B"], coeffs: [-1, +1, +1], pK: 4.0}
+  - {species: ["Y", "Z"],      coeffs: [+1, +1],     pK: 14.0}
+
+monomers:
+  A: {diameter: 0.71, valence:  0.0}
+  B: {diameter: 0.71, valence: -1.0}
+  c: {diameter: 0.71, valence: +1.0}
+  a: {diameter: 0.71, valence: -1.0}
+  Y: {diameter: 0.71, valence: +1.0}
+  Z: {diameter: 0.71, valence: -1.0}
+
+system: {temperature: 298.15, dielectric_constant: 78.4}
+numerical: {damping: 0.01, mixing_max: 0.01, tole: 1e-6}
+model: [ideal, mfmt, msa]

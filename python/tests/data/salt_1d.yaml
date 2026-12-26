@@ -1,0 +1,51 @@
+# 1D copy of SoftDFT/input.yaml for the continuation tests.
+# Changes: dims [10.0], bin_width [0.1], walls on dim 1, and the salt given as
+# "concentration" (mol/L) instead of "density", because make_salt_parameter
+# reads and writes the "concentration" key (as in Julia's new_continuation.jl).
+procedure: iDFT
+
+geometry:
+  coordinate_system: Cartesian
+  dimensions: [10.0]
+  bin_width: [0.1]
+
+  external_field:
+    hard_walls:
+      dims: [1]
+
+    charged_walls:
+      dims: [1]
+      charge: [0.1, -0.1]
+
+species:
+  - sequence: "c"
+    concentration: 0.1
+    adjustable: true
+
+  - sequence: "a"
+    concentration: 0.1
+    adjustable: true
+
+monomers:
+  A: {diameter: 1.0, valence: 0.0}
+  B: {diameter: 1.0, valence: -1.0}
+  c: {diameter: 1.0, valence: +1.0}
+  a: {diameter: 1.0, valence: -1.0}
+  C: {diameter: 1.0, valence: 1.0}
+  D: {diameter: 1.0, valence: 0.0}
+  Y: {diameter: 1.0, valence: +1.0}
+  Z: {diameter: 1.0, valence: -1.0}
+
+system:
+  temperature: 298.15
+  dielectric_constant: 78.4
+
+numerical:
+  damping: 0.05
+  mixing_max: 0.1
+  tole: 1e-6
+
+model:
+  - ideal
+  - TPT1mfmt
+  - TPT1msa

@@ -1,0 +1,4 @@
+# Contact Value Theorem results
+dim1  0.0  0.0
+dim2  0.0  0.0
+dim3  0.01830352410494311  0.01830352410493144
