@@ -268,10 +268,9 @@ def derivFE_TPT1msa(rho, Dv, Zv, BJ):
         pdf_rho = PI * BJ * Zeff ** 2
         pdeta_rho = D / Hgam * Zp * inv
         pdHgam_rho = D ** 3 * (inv - 1.0 / 3.0)
-        # JULIA: the inner "pdf_eta *" multiplies pdeta_Hgam*pdHgam_rho by
-        # pdf_eta a second time (likely meant to be absent); kept as written.
-        dGam_rho = (pdf_rho + pdf_eta * (pdeta_rho + pdf_eta * pdeta_Hgam * pdHgam_rho)) * denom
-        deta_rho = deta_gam * dGam_rho
+        # total derivatives: eta depends on rho explicitly, through Hgam and through Gam
+        dGam_rho = (pdf_rho + pdf_eta * (pdeta_rho + pdeta_Hgam * pdHgam_rho)) * denom
+        deta_rho = pdeta_rho + pdeta_Hgam * pdHgam_rho + deta_gam * dGam_rho
         pdZ_eta = D * D * inv
         pdZ_Gam = D * Zeff * inv
         dZeff = -(pdZ_eta[None] * deta_rho[:, None] + pdZ_Gam[None] * dGam_rho[:, None])

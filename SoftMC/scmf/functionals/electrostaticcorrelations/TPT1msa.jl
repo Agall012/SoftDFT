@@ -274,8 +274,9 @@ function derivFE_TPT1msa(dZeff, rho, DP, ZP, BJ)
         pdeta_rho = DP[W]/Hgam*ZP[W]*inv_1_plus_GamDP
         pdHgam_rho = DP[W]^3*(inv_1_plus_GamDP-1.0/3.0)
 
-        dGam_rho = (pdf_rho+pdf_eta*(pdeta_rho + pdf_eta*pdeta_Hgam*pdHgam_rho))*denom
-        deta_rho = deta_gam*dGam_rho
+        # total derivatives: eta depends on rho explicitly, through Hgam and through Gam
+        dGam_rho = (pdf_rho+pdf_eta*(pdeta_rho + pdeta_Hgam*pdHgam_rho))*denom
+        deta_rho = pdeta_rho + pdeta_Hgam*pdHgam_rho + deta_gam*dGam_rho
 
         for J in eachindex(rho)
             # J terms
