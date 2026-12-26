@@ -53,3 +53,10 @@ jobs:
           julia --project=SoftDFT python/julia_compare/run_julia.jl iDFT python/tests/data/salt_chargedwalls_1d.yaml out/salt_jl
           python python/julia_compare/run_python.py iDFT python/tests/data/salt_chargedwalls_1d.yaml out/salt_py
           python python/julia_compare/compare_outputs.py out/salt_jl out/salt_py --rtol 1e-6 --atol 1e-9
+      - name: Branched chain in a slit and grafted brush (inputs from SoftDFT/test/review_fixes)
+        run: |
+          for n in branched_slit brush_graft_last; do
+            julia --project=SoftDFT python/julia_compare/run_julia.jl iDFT SoftDFT/test/review_fixes/inputs/$n.yaml out/${n}_jl
+            python python/julia_compare/run_python.py iDFT SoftDFT/test/review_fixes/inputs/$n.yaml out/${n}_py
+            python python/julia_compare/compare_outputs.py out/${n}_jl out/${n}_py --rtol 1e-5 --atol 1e-6
+          done
