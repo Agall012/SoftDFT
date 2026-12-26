@@ -23,26 +23,36 @@ Modifies:
 - Updates all dependent thermodynamic fields via the objective function
 
 Returns:
-- Solver result (if applicable), or `nothing`
+- The number of fixed-point iterations used (from `solver_function`).
+
+Keywords:
+- `numerics_override`: entries merged over the defaults (`"max_iters"`, `"tole"`, ...).
+- `error_file`: where the Anderson solver logs its residual history.
 """
 
 include("objective_bulkstate.jl")
 
-function solver_bulkstate(molsys :: MolecularSystem, bulk :: BulkState)
+function solver_bulkstate(
+    molsys :: MolecularSystem,
+    bulk :: BulkState;
+    numerics_override :: Dict = Dict{String, Float64}(),
+    error_file :: String = "error_log.txt",
+)
 
     solution_variables = (bulk.mu_ex, bulk.lng)
 
     problem_data = (molsys, bulk, solution_variables)
     objective_function = objective_bulkstate
 
-    # Merge user-specified and default solver settings
-    # Can be made allocation free
+    # Default solver settings; callers (e.g. phase equilibria) may override
+    # entries such as "max_iters" through `numerics_override`.
     numerics = merge(
-        Dict(
+        Dict{String, Float64}(
             "mixing_max" => 0.1,
             "tole"       => 1e-10,
             "damping"    => 0.1
-        )
+        ),
+        numerics_override,
     )
 
     # Constraints (scalar functions applied element-wise within solver_function)
@@ -54,6 +64,7 @@ function solver_bulkstate(molsys :: MolecularSystem, bulk :: BulkState)
         objective_function,
         solution_variables,
         numerics,
-        constraints
+        constraints,
+        error_file
     )
 end

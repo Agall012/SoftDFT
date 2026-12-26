@@ -24,6 +24,7 @@ const PAGES = [
         "Chain connectivity: TPT1 and cavity correlations" => "theory/tpt.md",
         "Propagators and segment densities" => "theory/propagators.md",
         "Bulk thermodynamics (iLST)" => "theory/ilst.md",
+        "Phase equilibria" => "theory/phase_equilibria.md",
         "Observables" => "theory/observables.md",
         "iDFT, PDFT and PMFT compared" => "theory/comparison.md",
         "Single-chain simulation and SC-iDFT" => "theory/scidft.md",

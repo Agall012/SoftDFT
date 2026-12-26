@@ -324,7 +324,6 @@ function Gamma_bimsa(ρ_pairs, configs, ρ, σ, Z, ℓB)
             iter += 1
             if abs(Γ1 - Γ) < tol || iter ≥ max_iter
                 Γ = Γ_new
-                println(Γsq_poly)
                 break
             end
 
