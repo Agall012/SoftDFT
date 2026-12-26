@@ -3,9 +3,9 @@ name: Python port
 on:
   push:
     branches: [main]
-    paths: ['python/**', '.github/workflows/Python.yml']
+    paths: ['python/**', 'SoftDFT/src/**', '.github/workflows/Python.yml']
   pull_request:
-    paths: ['python/**', '.github/workflows/Python.yml']
+    paths: ['python/**', 'SoftDFT/src/**', '.github/workflows/Python.yml']
   workflow_dispatch:
 
 permissions:
@@ -26,3 +26,37 @@ jobs:
         run: pip install -e ".[test]"
       - name: Tests
         run: python -m pytest -q
+
+  julia-compare:
+    # Runs the same inputs through Julia SoftDFT and the Python port and compares the output files.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.12'
+      - uses: julia-actions/cache@v2
+      - name: Install
+        run: |
+          pip install -e "python[test]"
+          julia --project=SoftDFT -e 'using Pkg; Pkg.instantiate()'
+      - name: Bulk state (SoftDFT/test_input.yaml)
+        run: |
+          julia --project=SoftDFT python/julia_compare/run_julia.jl iLST SoftDFT/test_input.yaml out/bulk_jl
+          python python/julia_compare/run_python.py iLST SoftDFT/test_input.yaml out/bulk_py
+          python python/julia_compare/compare_outputs.py out/bulk_jl out/bulk_py --rtol 1e-8 --atol 1e-12
+      - name: Salt between charged walls (1D)
+        run: |
+          julia --project=SoftDFT python/julia_compare/run_julia.jl iDFT python/tests/data/salt_chargedwalls_1d.yaml out/salt_jl
+          python python/julia_compare/run_python.py iDFT python/tests/data/salt_chargedwalls_1d.yaml out/salt_py
+          python python/julia_compare/compare_outputs.py out/salt_jl out/salt_py --rtol 1e-6 --atol 1e-9
+      - name: Branched chain in a slit and grafted brush (inputs from SoftDFT/test/review_fixes)
+        run: |
+          for n in branched_slit brush_graft_last; do
+            julia --project=SoftDFT python/julia_compare/run_julia.jl iDFT SoftDFT/test/review_fixes/inputs/$n.yaml out/${n}_jl
+            python python/julia_compare/run_python.py iDFT SoftDFT/test/review_fixes/inputs/$n.yaml out/${n}_py
+            python python/julia_compare/compare_outputs.py out/${n}_jl out/${n}_py --rtol 1e-5 --atol 1e-6
+          done
