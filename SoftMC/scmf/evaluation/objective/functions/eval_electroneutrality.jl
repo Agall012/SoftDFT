@@ -23,7 +23,7 @@ function eval_electroneutrality!(
         for seg_i in eachindex(config.sequence)
             for (idx_i, state_i) in enumerate(config.state_family[seg_i])
                 if fixed[u].segments[seg_i]
-                    K = CartesianIndex(fixed[u].coordinates[1][seg_i])
+                    K = CartesianIndex(fixed[u].coordinates[seg_i])
                     num = rho_segments_u[K, idx_i, seg_i]
                 else
                     num = 0.0

@@ -76,4 +76,4 @@ In the bulk the one-body potential is ``\beta\lambda_i=\beta\mu^{ex}_i+Z_i\,\bet
 
 ## Phase equilibria
 
-`phase_equilibria(input_file)` builds two iLST phases ``\alpha`` and ``\beta`` and solves equal chemical potentials of every exchanged species, equal pressure and electroneutrality of each phase (with a shared Galvani potential), with optional lever-rule and fixed-density constraints, by Newton iteration with a finite-difference Jacobian (`phase_equilibria/evaluation/solve_phase_equalibria.jl`). `continue_binodal!` then traces the binodal by stepping a control density and writes it to CSV, which is how the `binodal_*.csv` files of polyelectrolyte complex coacervation in the repository were produced.
+`phase_equilibria(input_file)` builds two iLST phases ``\alpha`` and ``\beta`` and solves equal chemical potentials of every exchanged species, equal pressure and electroneutrality of each phase (with a shared Galvani potential), then traces the binodal to its critical point. The solver, the binodal tracer, stability and consistency checks are described in [Phase equilibria](phase_equilibria.md).

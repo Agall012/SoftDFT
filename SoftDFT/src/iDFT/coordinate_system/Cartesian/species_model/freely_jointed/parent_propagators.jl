@@ -147,7 +147,7 @@ function calc_f_hat_parent!(f_hat, K, offset, mirrored, children, parent, child,
                sum(@views gP[K, :, idx_j, parent])
     for (oc_index, other_child) in enumerate(children[parent])
         if other_child != child
-            f_hat[K_star] *= sum(@views gC[K, :, idx_j, oc_index, parent])
+            f_hat[K_star] *= sum(@views gC[K, :, oc_index, idx_j, parent])
         end
     end
 end

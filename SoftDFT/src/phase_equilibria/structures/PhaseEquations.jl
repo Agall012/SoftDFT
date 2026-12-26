@@ -116,3 +116,20 @@ struct MidpointRatio <: AbstractPhaseEquation
     ratio::Vector{Float64}
     symbol::Symbol
 end
+
+"""
+    LogSeparation(species, target)
+
+Fix the separation between the two phases in the order parameter
+`ln ρᵅ(species) - ln ρᵝ(species)`:
+    ln ρᵅ(species) - ln ρᵝ(species) - target = 0
+
+This equation replaces a fixed density when a binodal is traced with the
+separation as the control variable (see `trace_binodal!`). Because the target
+is nonzero, the trivial solution ρᵅ = ρᵝ cannot satisfy it, which is what makes
+the approach to a critical point robust.
+"""
+struct LogSeparation <: AbstractPhaseEquation
+    species :: String
+    target  :: Vector{Float64}
+end

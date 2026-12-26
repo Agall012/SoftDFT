@@ -146,4 +146,28 @@ The number of entries in `dimensions` sets the grid dimensionality (`CartesianZ`
 
 ## `phase_equilibria`
 
-Two-phase coexistence between bulk phases ``\alpha`` and ``\beta`` (see `phase_input.yaml`): `type: two_phase`, `shared_unknowns`, `pressure_equal`, `charge_neutrality_alpha`, `charge_neutrality_beta` and a `numerics` block (`max_iter`, `tol`). Species may carry `midpoint_rule`, `phase_bias` and per-phase `alpha`/`beta` settings such as `fixed`.
+Two-phase coexistence between bulk phases ``\alpha`` and ``\beta`` (see `phase_input.yaml`): `type: two_phase`, `shared_unknowns`, `pressure_equal`, `charge_neutrality_alpha`, `charge_neutrality_beta`, a `numerics` block and an optional `continuation` block. Species may carry `midpoint_rule`, `phase_bias` and per-phase `alpha`/`beta` settings such as `fixed`.
+
+| `numerics` key | Default | Meaning |
+|---|---|---|
+| `max_iter` | 100 | Newton iterations |
+| `tol` | 1e-8 | Convergence on the max-norm of the scaled residual |
+| `fd_step` | 1e-6 | Relative finite-difference step of the Jacobian |
+| `max_step` | 10 | Largest change of a log density in one Newton step |
+| `max_step_psi` | 2 | Largest change of the Galvani potential in one step |
+| `homotopy` | true | Residual homotopy when Newton stalls |
+| `trivial_tol` | 1e-4 | Separation below which a solution counts as the trivial one |
+| `verbose` | 0 | 1 summary, 2 every iteration, 3 every line-search trial |
+
+| `continuation` key | Default | Meaning |
+|---|---|---|
+| `enabled` | true | Trace the binodal after the first point |
+| `ds` | 1e-3 | First step of the control density (its sign sets the direction) |
+| `nsteps` | 200 | Largest number of points per stage |
+| `mode` | `auto` | `auto`, `control` or `separation` |
+| `ds_min`, `ds_max` | 1e-7, 5e-2 | Bounds on the control step |
+| `separation_switch` | 1.0 | Separation at which `auto` switches to the separation stage |
+| `separation_min` | 0.01 | Separation at which the trace stops |
+| `separation_ratio` | 0.7 | First ratio between successive separations |
+
+YAML reads a number such as `1e-5` without a decimal point as text; the parser accepts both forms. See [Phase equilibria](../theory/phase_equilibria.md).
