@@ -12,7 +12,9 @@ Set a flag to ``False`` to get the corrected behaviour instead, for example::
     compat.FIXED_COORDINATE_SLOT = False
 
 When the Julia code is fixed, flip the matching default here so both stay in
-step.
+step.  The three flags below were fixed in Julia in Dec 2026 (branch
+fix-review-bugs) and now default to ``False``; set one to ``True`` to reproduce
+the old Julia numbers.
 
 Flags
 -----
@@ -35,9 +37,9 @@ SOFTMC_FIELD_WITHOUT_PSI
     that iDFT includes.
 """
 
-FIXED_COORDINATE_SLOT = True
-GC_INDEX_SWAP = True
-SOFTMC_FIELD_WITHOUT_PSI = True
+FIXED_COORDINATE_SLOT = False
+GC_INDEX_SWAP = False
+SOFTMC_FIELD_WITHOUT_PSI = False
 
 
 def julia_index(shape_py, nd_spatial, jl_indices):

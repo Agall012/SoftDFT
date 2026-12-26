@@ -30,7 +30,7 @@ function handle_fixed(
         parent = findfirst(fixed_segments)
         @assert parent !== nothing "No fixed segment available for lambda normalization."
 
-        K = fixed_coordinates[1][parent]
+        K = CartesianIndex(fixed_coordinates[parent])
             for (idx_i, state_i) in enumerate(state_family[parent])
 
                 contr = exp(-mu_ex_K[K, state_i] - Ext[K, state_i] - delta_muH[state_i])
