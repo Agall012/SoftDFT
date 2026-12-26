@@ -676,6 +676,11 @@ def ph_titration(input_or_path, ph_values, output_dir, species="Y", polymer=None
     tracker = ContinuationResults(str(output_dir), [])
     rows, conv, iters = [], [], []
     prev = None
+    summary = os.path.join(str(output_dir), "summary_brush_alpha.csv")
+    # Written point by point, so a long sweep keeps the points it has finished.
+    sfh = open(summary, "w")
+    sfh.write("step,pH,brush_height,alpha\n")
+    sfh.flush()
     poly_name = None
     for step, ph in enumerate(ph_values):
         _say(verbose, f"pH titration step {step}: {parameter.name} = {_jl(ph)}")
@@ -691,17 +696,15 @@ def ph_titration(input_or_path, ph_values, output_dir, species="Y", polymer=None
         if mark_unconverged and not ok:
             h, alpha = math.nan, math.nan
         rows.append((step, ph, h, alpha))
+        sfh.write("%d,%.12g,%.12g,%.12g\n" % (step, ph, h, alpha))
+        sfh.flush()
         conv.append(ok)
         iters.append(int(res) if res is not None else 0)
         if write_analysis:
             record_continuation_result(tracker, system, step=step, lam=ph)
         prev = system
 
-    summary = os.path.join(str(output_dir), "summary_brush_alpha.csv")
-    with open(summary, "w") as fh:
-        fh.write("step,pH,brush_height,alpha\n")
-        for step, ph, h, a in rows:
-            fh.write("%d,%.12g,%.12g,%.12g\n" % (step, ph, h, a))
+    sfh.close()
     if write_analysis:
         write_continuation_summary(tracker)
     return TitrationResult(rows, conv, iters, summary, poly_name, prev)
