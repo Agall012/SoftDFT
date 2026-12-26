@@ -234,7 +234,7 @@ function generate_random_configs(u, dft_system)
 
     # Fixed Segments
     fixed_segments = fields.fixed[u].segments
-    fixed_coordinates = fields.fixed[u].coordinates[1]
+    fixed_coordinates = fields.fixed[u].coordinates
 
     # Start the walk at a random monomer position inside the box, obeying `extern`
     

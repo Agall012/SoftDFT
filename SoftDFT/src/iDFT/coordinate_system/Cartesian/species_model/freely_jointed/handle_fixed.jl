@@ -52,7 +52,7 @@ function handle_fixed(
                 contr = exp(-lambda_K[K, state_i])*sum(@views gP[K, :, idx_i, parent])
 
                 if isempty(children[parent])
-                    temp = sum(@views gC[K, :, idx_i, 1, parent])
+                    temp = sum(@views gC[K, :, 1, idx_i, parent])
                 else
                     temp = 0.0
                     for (idx_c, child) in enumerate(children[parent])

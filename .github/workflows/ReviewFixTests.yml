@@ -1,0 +1,37 @@
+name: Review fix tests
+
+on:
+  push:
+    paths:
+      - 'SoftDFT/**'
+      - 'SoftMC/**'
+      - '.github/workflows/ReviewFixTests.yml'
+  pull_request:
+    paths:
+      - 'SoftDFT/**'
+      - 'SoftMC/**'
+      - '.github/workflows/ReviewFixTests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.10'
+      - uses: julia-actions/cache@v2
+      # SoftDFT/Manifest.toml was resolved with a newer Julia, so the tests use an
+      # environment built from the [deps] and [compat] of SoftDFT/Project.toml.
+      - name: Build test environment
+        run: |
+          mkdir -p ci_env
+          grep -v '^name\|^uuid\|^authors\|^version' SoftDFT/Project.toml > ci_env/Project.toml
+          julia --project=ci_env -e 'using Pkg; Pkg.add("Test"); Pkg.instantiate()'
+      - name: Run review fix tests
+        run: julia --project=ci_env SoftDFT/test/review_fixes/runtests.jl

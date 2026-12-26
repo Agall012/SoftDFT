@@ -11,7 +11,7 @@ function calc_density_ij(u, segment_i, coord_i, dft_system)
     # Fixed Segments
     fixed_species_u = fields.fixed[u]
     fixed_segments = fixed_species_u.segments
-    fixed_coordinates = fixed_species_u.coordinates[1]
+    fixed_coordinates = fixed_species_u.coordinates
     fields.fixed[u].density[1] = 1.0
 
     fixed_segments[segment_i] = true
@@ -23,5 +23,5 @@ function calc_density_ij(u, segment_i, coord_i, dft_system)
     
     fields.fixed[u].density[1] = 0.0
     fixed_segments[segment_i] = false
-    fixed_coordinates[segment_i] = () 
+    fixed_coordinates[segment_i] = ntuple(_ -> 0, length(fixed_coordinates[segment_i]))
 end

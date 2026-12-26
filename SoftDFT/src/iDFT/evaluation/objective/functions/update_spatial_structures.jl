@@ -21,7 +21,7 @@ function update_spatial_structures!(
             for (idx_i, state_i) in enumerate(config.state_family[seg_i])
                 
                 if fixed[u].segments[seg_i]
-                    K = CartesianIndex(fixed[u].coordinates[1][seg_i])
+                    K = CartesianIndex(fixed[u].coordinates[seg_i])
                     rho_beads_K[K, state_i] += rho_segments_K[u][K, idx_i, seg_i]/bin/trapez[K, state_i]
                 else
                     for K in Rsys

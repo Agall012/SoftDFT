@@ -54,7 +54,8 @@ Entry points keep the Julia names: `molecular_system`, `geometry_system`,
 
 The port reproduces Julia's behaviour, including the places a code review
 flagged as likely bugs. Those places carry a `JULIA-COMPAT(<flag>)` comment
-and a switch in `softdft/compat.py` (default: Julia behaviour). Other
+and a switch in `softdft/compat.py` (default: the current Julia behaviour; the three
+flags whose Julia code has been fixed now default to the fixed behaviour). Other
 oddities that are kept as written carry a `# JULIA:` comment.
 
 Things the port deliberately does differently:
