@@ -39,6 +39,7 @@ const PAGES = [
     ],
     "Examples" => [
         "Weak polyacid brush titration (PAA and PMA)" => "guide/brush.md",
+        "Weak polyelectrolyte complex coacervation" => "guide/coacervation.md",
         "Validation against published results" => "guide/validation.md",
     ],
     "Roadmap" => "roadmap.md",
