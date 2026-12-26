@@ -36,6 +36,12 @@ backend.set_backend("cupy")                       # GPU (untested here, see PORT
 `examples/` has runnable scripts, `benchmarks/` times the objective with different
 thread counts and on the GPU.
 
+## Comparing with Julia
+
+`julia_compare/` runs one input through both codes and compares every output file. On
+the bulk state, a 1D and a 3D salt slit, a 25-segment brush and the topical review's
+brush the two agree to the solver tolerance; see `julia_compare/README.md`.
+
 ## Tests
 
 ```bash
