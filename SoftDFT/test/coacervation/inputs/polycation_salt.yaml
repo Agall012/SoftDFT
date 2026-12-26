@@ -1,0 +1,39 @@
+# Single strong polycation (M = 25) in monovalent salt, bulk iLST with LRmsa.
+# Used to evaluate the two-body intrachain energy of an end segment against salt.
+procedure: iLST
+
+species:
+  - sequence: "CCCCCCCCCCCCCCCCCCCCCCCCC"
+    concentration: 1.0e-6     # mol/L of segments
+  - sequence: "c"
+    concentration: 1.0e-3
+    adjustable: true
+  - sequence: "a"
+    concentration: 1.0e-3
+    adjustable: true
+
+monomers:
+  C:
+    diameter: 1.0
+    valence: 1.0
+  c:
+    diameter: 1.0
+    valence: 1.0
+  a:
+    diameter: 1.0
+    valence: -1.0
+
+system:
+  temperature: 298.15
+  dielectric_constant: 80.0
+
+numerical:
+  damping: 0.05
+  mixing_max: 0.1
+  tole: 1e-10
+
+model:
+  - ideal
+  - TPT1mfmt
+  - TPT1msa
+  - LRmsa

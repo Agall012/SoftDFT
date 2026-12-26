@@ -25,6 +25,7 @@ const PAGES = [
         "Propagators and segment densities" => "theory/propagators.md",
         "Bulk thermodynamics (iLST)" => "theory/ilst.md",
         "Phase equilibria" => "theory/phase_equilibria.md",
+        "Long-range intrachain correlations (LRmsa)" => "theory/long_range.md",
         "Observables" => "theory/observables.md",
         "iDFT, PDFT and PMFT compared" => "theory/comparison.md",
         "Single-chain simulation and SC-iDFT" => "theory/scidft.md",
@@ -38,6 +39,7 @@ const PAGES = [
     ],
     "Examples" => [
         "Weak polyacid brush titration (PAA and PMA)" => "guide/brush.md",
+        "Weak polyelectrolyte complex coacervation" => "guide/coacervation.md",
         "Validation against published results" => "guide/validation.md",
     ],
     "Roadmap" => "roadmap.md",

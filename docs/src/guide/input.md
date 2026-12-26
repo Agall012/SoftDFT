@@ -88,6 +88,7 @@ The free-energy contributions, by registry key. The same list configures the bul
 | `msa` | Electrostatic correlations, mean spherical approximation | `MSAFreeEnergy` | `msaFunctional` |
 | `TPT1msa` | MSA plus its TPT1 bond (cavity) term | `TPT1MSAFreeEnergy` | `TPT1msaFunctional` |
 | `bimsa` | Binding MSA with all intrachain pairs, bulk only | `BIMSAFreeEnergy` | none |
+| `LRmsa` | Long-range intrachain MSA correlations with a variational persistence length (add to `TPT1mfmt` + `TPT1msa`), bulk only, linear chains | `LRMSAFreeEnergy` | none |
 | `sw` | Square-well attraction, mean field | `SquareWellFreeEnergy` | `SquareWellFunctional` |
 | `coul` | Mean electrostatic (Galvani/Donnan) potential | `CoulombFreeEnergy` | `CoulombFFT` (Poisson) |
 
@@ -158,6 +159,7 @@ Two-phase coexistence between bulk phases ``\alpha`` and ``\beta`` (see `phase_i
 | `homotopy` | true | Residual homotopy when Newton stalls |
 | `trivial_tol` | 1e-4 | Separation below which a solution counts as the trivial one |
 | `verbose` | 0 | 1 summary, 2 every iteration, 3 every line-search trial |
+| `alpha_potential_zero` | false | Put the alpha phase (instead of beta) at zero electrostatic potential; an imposed pH then holds in alpha. `PsiG` is ψ_α − ψ_β either way |
 
 | `continuation` key | Default | Meaning |
 |---|---|---|

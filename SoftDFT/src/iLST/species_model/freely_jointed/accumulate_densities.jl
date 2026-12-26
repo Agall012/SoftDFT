@@ -102,6 +102,12 @@ function accumulate_densities!(
         end
     end
 
+    # === Exact non-neighbour pair densities (linear chains), when a model needs them ===
+    if any(needs_exact_pairs, bulk.fe_model) && is_linear_chain(topology)
+        exact_pair_densities!(u, gP, gC, molsys, bulk)
+        return
+    end
+
     # === Mean-field estimate for off-diagonal, non-neighbor terms ===
     # ===  Can be improved by evaluating extended propagator fxns  ===
     for seg_i in 1:n_segments
@@ -129,4 +135,72 @@ function accumulate_densities!(
             end
         end
     end
+end
+
+"""
+    exact_pair_densities!(u, gP, gC, molsys, bulk)
+
+Joint state densities of every pair of non-bonded segments `i < j - 1` of a
+linear chain `u` in the nearest-neighbour Ising reference:
+
+    ρ(i, s; j, t) = ρ_u / Ξ · L_i(s) [T_i T_{i+1} ⋯ T_{j-1}](s, t) R_j(t)
+
+with `L_i(s)` the weight of segments 1…i (segment i in state s, from `gP`),
+`T_k(x, y) = exp(-λ_y - μ_seg(y, k+1) + ln g_{xy})` the bond transfer matrix and
+`R_j(t)` the weight of segments j+1…M (from `gC`). Diagonal and bonded entries
+are left as set by `accumulate_densities!`.
+"""
+function exact_pair_densities!(u::Int, gP, gC, molsys::MolecularSystem, bulk::BulkState)
+    @unpack configurations, properties = molsys
+    @unpack state_family = configurations[u]
+    @unpack lambda, mu_ex_seg, lng, rho = bulk
+    @unpack bond_types = properties
+
+    n = length(state_family)
+    Xi = bulk.Xi[u]
+    ρu = rho.species[u]
+    P = rho.pairs[u]
+    ns = [length(state_family[k]) for k in 1:n]
+    ms = maximum(ns)
+
+    Lw = zeros(ms, n)
+    Rw = ones(ms, n)
+    for k in 1:n
+        for (a, st) in enumerate(state_family[k])
+            Lw[a, k] = exp(-lambda[st] - mu_ex_seg[u][a, k]) * sum(@views gP[:, a, k])
+            if k < n
+                Rw[a, k] = sum(@views gC[:, 1, a, k])
+            end
+        end
+    end
+
+    T = zeros(ms, ms, max(n - 1, 1))
+    for k in 1:n-1
+        for (a, sa) in enumerate(state_family[k]), (b, sb) in enumerate(state_family[k+1])
+            bond = findfirst(==((min(sa, sb), max(sa, sb))), bond_types)
+            T[a, b, k] = exp(-lambda[sb] - mu_ex_seg[u][b, k+1] + lng[bond])
+        end
+    end
+
+    v = zeros(ms)
+    w = zeros(ms)
+    for i in 1:n-2, a in 1:ns[i]
+        @. v = 0.0
+        v[a] = Lw[a, i]
+        for k in i:n-1
+            @. w = 0.0
+            for y in 1:ns[k+1], x in 1:ns[k]
+                w[y] += v[x] * T[x, y, k]
+            end
+            v .= w
+            j = k + 1
+            j >= i + 2 || continue
+            for b in 1:ns[j]
+                val = ρu * v[b] * Rw[b, j] / Xi
+                P[b, j, a, i] = val
+                P[a, i, b, j] = val
+            end
+        end
+    end
+    return nothing
 end

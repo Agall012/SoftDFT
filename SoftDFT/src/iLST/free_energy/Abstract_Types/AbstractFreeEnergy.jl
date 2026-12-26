@@ -38,3 +38,29 @@ Trait function that returns `true` for ideal gas models,
 `false` for all others by default.
 """
 is_ideal(::AbstractFreeEnergy) = false
+
+"""
+    needs_exact_pairs(model::AbstractFreeEnergy) -> Bool
+
+`true` for models that need the exact joint state probabilities of every pair
+of segments of a chain (`rho.pairs`). By default non-neighbour pairs are only
+estimated as products of the segment probabilities.
+"""
+needs_exact_pairs(::AbstractFreeEnergy) = false
+
+"""
+    mixes_segment_field(model::AbstractFreeEnergy) -> Bool
+
+`true` for models whose segment field `mu_ex_seg` should be one of the unknowns
+of the bulk fixed-point solver (mixed with `mu_ex` and `lng`) rather than
+recomputed at every iteration.
+"""
+mixes_segment_field(::AbstractFreeEnergy) = false
+
+"""
+    pressure_species_term(molsys, bulk, model) -> Float64
+
+Contribution of `model` to `Σ_p ρ_p μ_p` that is not contained in `-ln Ξ_p` or in
+the bead and segment fields (used by `eval_bulk_pressure`). Zero by default.
+"""
+pressure_species_term(molsys, bulk, ::AbstractFreeEnergy) = 0.0

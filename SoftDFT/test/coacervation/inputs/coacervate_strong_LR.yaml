@@ -1,0 +1,63 @@
+# Strong polycation / strong polyanion complex coacervate, M = 25, with
+# long-range intrachain correlations (LRmsa) ("all pairs"; remove LRmsa for
+# neighbours only); sigma = 0.5 nm, T = 298.15 K, eps_r = 80.
+# The control variable is the salt cation density of the polymer-poor (beta) phase.
+procedure: phase_equilibria
+
+species:
+  - sequence: "CCCCCCCCCCCCCCCCCCCCCCCCC"
+    density: 0.025
+    midpoint_rule: true
+    phase_bias: alpha_rich
+
+  - sequence: "BBBBBBBBBBBBBBBBBBBBBBBBB"
+    density: 0.025
+    midpoint_rule: true
+    phase_bias: alpha_rich
+
+  - sequence: "c"
+    density: 0.02
+    beta: fixed
+
+  - sequence: "a"
+    density: 0.02
+
+phase_equilibria:
+  type: two_phase
+  shared_unknowns:
+    - PsiG
+  pressure_equal: true
+  charge_neutrality_alpha: true
+  charge_neutrality_beta: true
+  numerics:
+    max_iter: 1000
+    tol: 1e-5
+
+monomers:
+  B:
+    diameter: 1.0
+    valence: -1.0
+  C:
+    diameter: 1.0
+    valence: 1.0
+  c:
+    diameter: 1.0
+    valence: 1.0
+  a:
+    diameter: 1.0
+    valence: -1.0
+
+system:
+  temperature: 298.15
+  dielectric_constant: 80.0
+
+numerical:
+  damping: 0.05
+  mixing_max: 0.1
+  tole: 1e-6
+
+model:
+  - ideal
+  - TPT1mfmt
+  - TPT1msa
+  - LRmsa

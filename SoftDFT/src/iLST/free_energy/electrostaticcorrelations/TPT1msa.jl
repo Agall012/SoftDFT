@@ -250,8 +250,10 @@ function compute_TPT1msa_deriv!(dΦ, lng, ρ_bonds, bond_types, ρ, σ, Z, ℓB)
             ∂η_ρ = σ[w] / H * Z[w] * inv_1_plus_Γσ
             ∂H_ρ = σ[w]^3 * (inv_1_plus_Γσ - 1.0/3.0)
 
-            dΓ_ρ = (∂f_ρ + ∂f_η * (∂η_ρ + ∂f_η*∂η_H*∂H_ρ)) * denom
-            dη_ρ = dη_Γ * dΓ_ρ
+            # total derivatives of Γ and η: η depends on ρ_w explicitly and
+            # through H as well as through Γ
+            dΓ_ρ = (∂f_ρ + ∂f_η * (∂η_ρ + ∂η_H*∂H_ρ)) * denom
+            dη_ρ = ∂η_ρ + ∂η_H*∂H_ρ + dη_Γ * dΓ_ρ
 
             for (u, (i, j)) in enumerate(bond_types)
                 σ_ij = (σ[i] + σ[j]) / 2.0

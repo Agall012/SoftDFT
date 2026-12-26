@@ -186,7 +186,7 @@ function binodal_point(peq::PhaseEquilibria, control::Float64, separation::Float
         beta_beads    = copy(peq.beta.bulk.rho.beads),
         P_alpha       = peq.alpha.bulk.Pressure[1],
         P_beta        = peq.beta.bulk.Pressure[1],
-        PsiG          = peq.alpha.bulk.Psi[1],
+        PsiG          = galvani_potential(peq),
         x             = copy(peq.work.x),
     )
 end

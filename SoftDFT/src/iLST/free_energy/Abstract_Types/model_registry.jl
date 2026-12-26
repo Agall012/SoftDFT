@@ -74,6 +74,10 @@ register_model(:TPT1msa, TPT1MSAFreeEnergy)
 include("../electrostaticcorrelations/bimsa.jl")
 register_model(:bimsa, BIMSAFreeEnergy)
 
+# Long-range intrachain correlations with a variational persistence length
+include("../electrostaticcorrelations/LRmsa.jl")
+register_model(:LRmsa, LRMSAFreeEnergy)
+
 # Short-range interactions
 include("../short_range_interactions/square_well.jl")
 register_model(:sw, SquareWellFreeEnergy)

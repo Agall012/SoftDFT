@@ -39,7 +39,10 @@ function solver_bulkstate(
     error_file :: String = "error_log.txt",
 )
 
-    solution_variables = (bulk.mu_ex, bulk.lng)
+    # Models such as LRmsa put a self-consistent field on the segments; it is
+    # then mixed together with mu_ex and lng.
+    solution_variables = any(mixes_segment_field, bulk.fe_model) ?
+        (bulk.mu_ex, bulk.lng, bulk.mu_ex_seg) : (bulk.mu_ex, bulk.lng)
 
     problem_data = (molsys, bulk, solution_variables)
     objective_function = objective_bulkstate

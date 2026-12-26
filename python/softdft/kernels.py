@@ -311,9 +311,9 @@ def tpt1msa_deriv(rho_bond_sum, bond_types, rho, sigma, Z, lB):
             df_rho = PI * lB * X_w ** 2
             deta_rho = sigma[w] / H * Z[w] * inv_w
             dH_rho = sigma[w] ** 3 * (inv_w - 1.0 / 3.0)
-            # JULIA: "df_eta * deta_H * dH_rho" as written in TPT1msa.jl
-            dG_rho = (df_rho + df_eta * (deta_rho + df_eta * deta_H * dH_rho)) * denom
-            deta_rho_tot = detaG * dG_rho
+            # total derivatives: eta depends on rho explicitly, through H and through Gamma
+            dG_rho = (df_rho + df_eta * (deta_rho + deta_H * dH_rho)) * denom
+            deta_rho_tot = deta_rho + deta_H * dH_rho + detaG * dG_rho
             acc = 0.0
             for u, (i, j) in enumerate(bond_types):
                 s_ij = (sigma[i] + sigma[j]) / 2.0

@@ -1,0 +1,90 @@
+# Strong polycation (C, +1) / weak polyacid (A neutral, B charged; pKa 4.756)
+# complex coacervate, M = 25, with long-range intrachain correlations (LRmsa).
+# Same system as the original Fortran code (coacervation/parameters.inc):
+# sigma = 0.5 nm, T = 298.15 K, eps_r = 80, explicit H+ (Y) and OH- (Z).
+# Alpha is the polymer-rich phase; its salt cation density is the control.
+# As in the Fortran code, the polymer-rich phase is at zero electrostatic
+# potential, so the imposed pH is the pH of that phase (alpha_potential_zero).
+procedure: phase_equilibria
+
+species:
+  - sequence: "CCCCCCCCCCCCCCCCCCCCCCCCC"
+    density: 0.00099460      # midpoint segment density 0.024865 / 25
+    midpoint_rule: true
+    phase_bias: alpha_rich
+
+  - sequence: "AAAAAAAAAAAAAAAAAAAAAAAAA"
+    density: 0.00100168      # midpoint segment density 0.025042 / 25
+    midpoint_rule: true
+    phase_bias: alpha_rich
+
+  - sequence: "c"
+    density: 0.0347
+    alpha: fixed
+
+  - sequence: "a"
+    density: 0.04
+
+  - sequence: "Y"
+    pSpecies: 5.65
+
+  - sequence: "Z"
+
+phase_equilibria:
+  type: two_phase
+  shared_unknowns:
+    - PsiG
+  pressure_equal: true
+  charge_neutrality_alpha: true
+  charge_neutrality_beta: true
+  numerics:
+    max_iter: 1000
+    tol: 1e-5
+    alpha_potential_zero: true
+
+reactions:
+  - species: ["A", "Y", "B"]
+    coeffs: [-1, +1, +1]
+    pK: 4.756
+
+  - species: ["Y", "Z"]
+    coeffs: [+1, +1]
+    pK: 14.0
+
+monomers:
+  A:
+    diameter: 1.0
+    valence: 0.0
+  B:
+    diameter: 1.0
+    valence: -1.0
+  C:
+    diameter: 1.0
+    valence: 1.0
+  c:
+    diameter: 1.0
+    valence: 1.0
+  a:
+    diameter: 1.0
+    valence: -1.0
+  Y:
+    diameter: 1.0
+    valence: 1.0
+  Z:
+    diameter: 1.0
+    valence: -1.0
+
+system:
+  temperature: 298.15
+  dielectric_constant: 80.0
+
+numerical:
+  damping: 0.05
+  mixing_max: 0.1
+  tole: 1e-6
+
+model:
+  - ideal
+  - TPT1mfmt
+  - TPT1msa
+  - LRmsa

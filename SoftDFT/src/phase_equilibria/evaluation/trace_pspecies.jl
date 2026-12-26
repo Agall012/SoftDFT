@@ -79,7 +79,7 @@ function trace_pSpecies!(
             beta_beads    = copy(p.beta.bulk.rho.beads),
             P_alpha       = p.alpha.bulk.Pressure[1],
             P_beta        = p.beta.bulk.Pressure[1],
-            PsiG          = p.alpha.bulk.Psi[1],
+            PsiG          = galvani_potential(p),
             separation    = phase_separation(p),
         )
         push!(points, pt)

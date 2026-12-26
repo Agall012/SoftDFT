@@ -34,3 +34,5 @@ jobs:
           julia --project=ci_env -e 'using Pkg; Pkg.add("Test"); Pkg.instantiate()'
       - name: Run phase equilibria tests
         run: julia --project=ci_env SoftDFT/test/phase_equilibria/runtests.jl
+      - name: Run coacervation (LRmsa) tests
+        run: julia --project=ci_env SoftDFT/test/coacervation/runtests.jl
