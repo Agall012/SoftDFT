@@ -1,0 +1,11 @@
+quantity,value
+control_critical,0.036883068698861744
+slope_dcontrol_dDelta,0.0006760514106242896
+curvature_dcontrol_dDelta2,-0.0012648507578688405
+smallest_separation_used,0.01
+points_in_fit,5
+fit_max_residual,2.4496311841482044e-7
+rho_critical_1,0.0005994899528883206,CCCCCCCCCCCCCCCCCCCCCCCCC
+rho_critical_2,0.0005994899528883256,BBBBBBBBBBBBBBBBBBBBBBBBB
+rho_critical_3,0.03688293575252583,c
+rho_critical_4,0.03688293575252583,a
