@@ -29,7 +29,12 @@ function eval_bulk_pressure(molsys :: MolecularSystem, bulk :: BulkState)
         bond_term += (rho_bonds[1, j] + rho_bonds[2, j]) * lng[j] / 2.0
     end
 
+    species_term = 0.0
+    for model in bulk.fe_model
+        species_term += pressure_species_term(molsys, bulk, model)
+    end
+
     bulk.Pressure[1] = sum(rho_species) - f_ex +
                     sum(@. @~ rho_beads * mu_ex) + 
-                    pair_term - bond_term
+                    pair_term - bond_term + species_term
 end

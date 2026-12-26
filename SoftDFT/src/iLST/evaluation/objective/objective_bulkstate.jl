@@ -24,6 +24,8 @@ function objective_bulkstate(molsys :: MolecularSystem, bulk :: BulkState, solut
 
     keep_mu_ex = copy(bulk.mu_ex)
     keep_lng = copy(bulk.lng)
+    mix_seg = length(solution) >= 3
+    keep_seg = mix_seg ? deepcopy(bulk.mu_ex_seg) : nothing
 
     temp1 = zeros(Float64, size(bulk.mu_ex))
     temp2 = zeros(Float64, size(bulk.lng))
@@ -37,6 +39,14 @@ function objective_bulkstate(molsys :: MolecularSystem, bulk :: BulkState, solut
 
     @. bulk.mu_ex = keep_mu_ex
     @. bulk.lng = keep_lng
+
+    if mix_seg
+        temp3 = deepcopy(bulk.mu_ex_seg)
+        for u in eachindex(keep_seg)
+            @. bulk.mu_ex_seg[u] = keep_seg[u]
+        end
+        return temp1, temp2, temp3
+    end
 
     # bulk.net_charge[1] = sum(@. @~ molsys.properties.species.species_charge * bulk.rho.species)
 

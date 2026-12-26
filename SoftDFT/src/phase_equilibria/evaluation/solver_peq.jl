@@ -55,6 +55,7 @@ function snapshot_phase(phase)
         lambda  = copy(b.lambda),   # the bead densities are built from the stored λ
         Xi      = copy(b.Xi),
         Psi     = copy(b.Psi),
+        mu_ex_seg = deepcopy(b.mu_ex_seg),   # segment fields (LRmsa, bimsa)
     )
 end
 
@@ -66,6 +67,9 @@ function restore_phase!(phase, s)
     b.lambda .= s.lambda
     b.Xi    .= s.Xi
     b.Psi   .= s.Psi
+    for u in eachindex(b.mu_ex_seg)
+        b.mu_ex_seg[u] .= s.mu_ex_seg[u]
+    end
     return nothing
 end
 
