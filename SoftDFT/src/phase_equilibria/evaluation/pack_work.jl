@@ -62,6 +62,37 @@ function apply_phase_equilibria_fixed_densities!(peq::PhaseEquilibria)
     return nothing
 end
 
+"""
+    alpha_potential_zero(peq) -> Bool
+
+Which phase is at zero electrostatic potential. By default the beta phase is
+(`PsiG` is the potential of alpha); with `phase_equilibria.numerics.alpha_potential_zero:
+true` the alpha phase is, and beta is at `-PsiG`. `PsiG = ψ_alpha - ψ_beta` either
+way. The choice matters when a species has an imposed (electro)chemical
+potential, e.g. pH: the pH then holds in the phase at zero potential. The
+original Fortran coacervation code put the polymer-rich phase at zero potential.
+"""
+alpha_potential_zero(peq) = get(peq.numerics, "alpha_potential_zero", 0.0) != 0.0
+
+"""
+    apply_galvani!(peq, PsiG)
+
+Set the electrostatic potentials of both phases from the Galvani potential
+`PsiG = ψ_alpha - ψ_beta` (see `alpha_potential_zero`).
+"""
+function apply_galvani!(peq, val::Real)
+    if alpha_potential_zero(peq)
+        peq.alpha.bulk.Psi[1] = 0.0
+        peq.beta.bulk.Psi[1]  = -val
+    else
+        peq.alpha.bulk.Psi[1] = val
+        peq.beta.bulk.Psi[1]  = 0.0
+    end
+    return nothing
+end
+
+galvani_potential(peq) = peq.alpha.bulk.Psi[1] - peq.beta.bulk.Psi[1]
+
 function unpack_phase_equilibria_unknowns!(
     peq::PhaseEquilibria,
     x::AbstractVector = peq.work.x
@@ -98,7 +129,7 @@ function unpack_phase_equilibria_unknowns!(
         val = peq.work.shared[s][1]
 
         if s == :PsiG
-            peq.alpha.bulk.Psi[1] = val
+            apply_galvani!(peq, val)
         end
     end
     

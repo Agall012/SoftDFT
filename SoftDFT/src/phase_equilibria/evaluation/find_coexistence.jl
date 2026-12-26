@@ -36,7 +36,7 @@ function split_along_instability!(peq::PhaseEquilibria, ρ_feed::Vector{Float64}
 
     peq.alpha.bulk.rho.species .= ρ_feed .* exp.(+0.5 * Δ .* v)
     peq.beta.bulk.rho.species  .= ρ_feed .* exp.(-0.5 * Δ .* v)
-    peq.alpha.bulk.Psi[1] = 0.0
+    apply_galvani!(peq, 0.0)
 
     # shared unknowns consistent with the new densities
     for eq in peq.problem.equations
@@ -112,7 +112,7 @@ function find_coexistence!(
         peq.alpha.bulk.rho.species .= flash.alpha
         peq.beta.bulk.rho.species  .= flash.beta
         haskey(peq.work.shared, :PsiG) && (peq.work.shared[:PsiG][1] = flash.PsiG)
-        peq.alpha.bulk.Psi[1] = flash.PsiG
+        apply_galvani!(peq, flash.PsiG)
         for eq in peq.problem.equations
             if eq isa MidpointDensity && haskey(peq.work.shared, eq.symbol)
                 i = species_index(peq.alpha.molsys, eq.species)
