@@ -307,9 +307,6 @@ function setup_phase_equilibria_problem(dataset::Dict, alpha, beta)
         equations
     )
 
-    println(equations)
-    println(alpha_explicit_species)
-    println(beta_explicit_species)
     check_phase_equilibria_problem(problem)
 
     return problem
@@ -392,7 +389,16 @@ function parse_phase_equilibria_numerics(dataset::Dict)
 
     numerics = Dict{String, Float64}()
     for (k, v) in pairs(numerics_data)
-        numerics[String(k)] = Float64(v)
+        if v isa Bool
+            numerics[String(k)] = v ? 1.0 : 0.0
+        elseif v isa Number
+            numerics[String(k)] = Float64(v)
+        elseif v isa AbstractString
+            # YAML reads "1e-5" without a decimal point as a string
+            numerics[String(k)] = parse(Float64, v)
+        else
+            error("phase_equilibria numerics `$k` must be a number, got $(typeof(v)).")
+        end
     end
 
     return numerics
@@ -408,9 +414,13 @@ function setup_phase_equilibria(dataset::Dict)
     work    = setup_phase_equilibria_work(problem)
     numerics = parse_phase_equilibria_numerics(dataset)
 
-println("\n=== x0 labels ===")
-print_unknown_labels(problem)
+    if get(numerics, "verbose", 0.0) >= 2
+        println(problem)
+        println("\n=== x0 labels ===")
+        print_unknown_labels(problem)
         debug_phase_equilibria_initial_state(alpha, beta, problem, work)
+    end
+
     return PhaseEquilibria(
         alpha,
         beta,

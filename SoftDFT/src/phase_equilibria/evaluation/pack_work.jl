@@ -14,8 +14,7 @@ end
 
 @inline function pack_shared_unknown(sym::Symbol, value::Real)
     if sym == :w_lever
-        w = min(max(Float64(value), 1e-12), 1.0 - 1e-12)
-        return Float64(value) #log(w / (1.0 - w))
+        return Float64(value)
     elseif sym == :rho_mid
         return log(max(Float64(value), 1e-100))
     else
@@ -100,8 +99,6 @@ function unpack_phase_equilibria_unknowns!(
 
         if s == :PsiG
             peq.alpha.bulk.Psi[1] = val
-        elseif s == :w_lever
-            # apply lever rule quantity
         end
     end
     
@@ -116,13 +113,13 @@ function pack_phase_equilibria_unknowns!(peq::PhaseEquilibria)
 
     for s in peq.problem.alpha_explicit_species
         i = species_index(peq.alpha.molsys, s)
-        x[k] = log(peq.alpha.bulk.rho.species[i])
+        x[k] = log(max(peq.alpha.bulk.rho.species[i], floatmin(Float64)))
         k += 1
     end
 
     for s in peq.problem.beta_explicit_species
         i = species_index(peq.beta.molsys, s)
-        x[k] = log(peq.beta.bulk.rho.species[i])
+        x[k] = log(max(peq.beta.bulk.rho.species[i], floatmin(Float64)))
         k += 1
     end
 
