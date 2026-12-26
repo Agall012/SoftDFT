@@ -1,0 +1,20 @@
+# Calculation outputs written to the working folder
+MEP.txt
+rho_beads_K.txt
+rho_segments_*.txt
+state_fraction_*.txt
+total_state_fractions_*.txt
+cvt.txt
+grand_potential.txt
+brush_height.txt
+excess_adsorption.txt
+error_log.txt
+restart_fields.txt
+dft_fields.txt
+density_ij.txt
+end_to_end_data.txt
+configuration_out.txt
+# Documentation build
+docs/build/
+docs/Manifest.toml
+.DS_Store

@@ -1,0 +1,141 @@
+# input.yaml
+procedure: iDFT
+
+geometry:
+  coordinate_system: Cartesian
+  dimensions: [30.0]
+  bin_width: [0.05]
+
+  external_field:
+    hard_walls:
+      dims: [1]
+    
+    charged_walls:
+      dims: [1]
+      charge: [0.0, -0.0]
+
+    # sw_walls:
+    #   dims: [1]
+    #   monomers:
+    #     B:
+    #       energy: [[-3.0, -0.5]]
+    #       lambda: [[1.5, 1.5]]
+
+        # C:
+        #   energy: [[-0.0, 0.0]]
+        #   lambda: [[1.5, 1.5]]
+    
+species:
+  - sequence: "AAAAAAAAAAAAAAAAAAAAAAAAA"
+    density: 0.0
+    evaluation: "simulation"
+    fixed:
+      density: 0.01975
+      segment: [1]
+      position: ["left"]
+
+  # - sequence: "CCCCC"
+  #   density: 0.0
+  #   fixed:
+  #     density: 0.01
+  #     segment: [1]
+  #     position: ["right"]
+
+  - sequence: "c"
+    density: 0.075275e-1
+    adjustable: true
+
+  - sequence: "a"
+    density: 0.075275e-1
+    adjustable: true
+
+  - sequence: "Y"
+    pSpecies: 6.0
+    # role: partner
+
+  - sequence: "Z"
+  
+reactions:
+  - species: ["A", "Y", "B"]
+    coeffs: [-1, +1, +1]
+    pK: 4.0
+
+  # - species: ["C", "Y", "D"]
+  #   coeffs: [-1, +1, +1]
+  #   pK: 10.0
+
+  - species: ["Y", "Z"]
+    coeffs: [+1, +1]
+    pK: 14.0
+
+monomers:
+  A:
+    diameter: 0.7
+    valence: 0.0
+
+  B:
+    diameter: 0.7
+    valence: -1.0
+
+  c:
+    diameter: 0.7
+    valence: +1.0
+    
+  a:
+    diameter: 0.7
+    valence: -1.0
+
+  C:
+    diameter: 0.7
+    valence: 1.0
+
+  D:
+    diameter: 0.7
+    valence: 0.0
+
+  Y:
+    diameter: 0.7
+    valence: +1.0
+    
+  Z:
+    diameter: 0.7
+    valence: -1.0
+
+# pairs:
+#   square_well:
+#     A, A:
+#       energy: -1.0
+
+#     A, B:
+#       energy: 1.0
+    
+system:
+  temperature: 298.15
+  dielectric_constant: 78.4
+
+numerical:
+  damping: 0.01
+  mixing_max: 0.025
+  tole: 1e-4
+
+model:
+  - ideal
+  - mfmt
+  - msa
+  # - sw
+  # - TPT1mfmt
+  # - TPT1msa
+  - coul
+
+simulation:
+  num_copies: 100
+  n_equil: 2000
+  n_trial: 3000
+  p_sample: 0.1
+  p_conform: 0.9
+
+  functionals:
+  - TPTNmfmt
+  - TPTNmsa
+    # - TPT1mfmt
+    # - TPT1msa

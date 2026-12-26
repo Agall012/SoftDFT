@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftDFT documentation</title>
+<meta name="claude:search" content="Documentation site for SoftDFT and SoftMC, Julia codes for Ising density functional theory of weak polyelectrolytes and its single-chain simulation extension SC-iDFT. Readers browse theory pages with rendered equations, the code architecture and API, input reference, brush titration examples, validation and a development roadmap. A sidebar of sections on a dark blue band with white reading panels, like a scientific software manual.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:ital,wght@0,400;0,600;1,400&family=Red+Hat+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--panel:light-dark(#ffffff,#0d1938);--ink:light-dark(#141a2b,#e7ebf5);--soft:light-dark(#5a6378,#a3adc6);--band:#0b1f4b;--line:light-dark(#dde2ec,#22315a);--accent:#e0115f;--code:light-dark(#f3f5f9,#0a1430);--note:light-dark(#eef2fb,#11204a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+a{color:light-dark(#1d47b8,#8fb0ff)}
+header{background:var(--band);color:#fff;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px max(16px,3vw)}
+header b{font:700 20px/1 "Red Hat Display",sans-serif;letter-spacing:.2px}
+header span{color:#c9d3ef;font-size:14px}
+header button{margin-left:auto;display:none;background:transparent;color:#fff;border:1px solid #6d7fb3;border-radius:6px;padding:8px 12px;font:inherit;min-height:44px}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1400px;margin:0 auto}
+nav{position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto;padding:18px 14px 40px 18px;border-right:1px solid var(--line);font-size:15px}
+nav .grp{margin:18px 0 4px;font-weight:600;color:var(--soft);font-size:13.5px}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.35}
+nav a:hover{background:var(--note)}
+nav a.on{background:var(--band);color:#fff}
+main{padding:28px max(16px,4vw) 80px;max-width:960px}
+section{display:none}section.on{display:block}
+h1{font:700 clamp(32px,4.2vw,46px)/1.08 "Red Hat Display",sans-serif;margin:6px 0 18px}
+h2{font:700 25px/1.2 "Red Hat Display",sans-serif;margin:38px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+h3{font:700 19px/1.3 "Red Hat Display",sans-serif;margin:26px 0 8px}
+p,li{max-width:72ch}
+code{font:14px/1.5 "Red Hat Mono",ui-monospace,monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:14px}
+pre code{background:none;padding:0;overflow-wrap:normal;white-space:pre}
+pre button{position:absolute;top:6px;right:6px;font:13px "Red Hat Text",sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:4px 9px;min-height:30px;cursor:pointer}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:15px;min-width:420px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--band)}
+:root[data-theme=dark] th{border-bottom-color:#4a64ad}
+.math.display{display:block;overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:10px 0}
+.admonition{background:var(--note);border-radius:8px;padding:12px 16px;margin:18px 0;border:1px solid var(--line)}
+.admonition.warning{border-color:var(--accent)}
+.admonition>p:first-child strong{color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center;background:var(--band);color:#fff;border-radius:12px;padding:26px;margin-bottom:26px}
+.hero h1{color:#fff;margin-top:0}
+.hero p{color:#dbe3f7;margin:0 0 10px}
+.hero svg{width:100%;height:auto;display:block}
+.pv{font-size:14px;color:var(--soft);margin:0 0 18px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
+.pager a{text-decoration:none;font-weight:600}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}nav{display:none;position:fixed;inset:60px 0 0 0;height:auto;background:var(--bg);z-index:4;border:0}nav.open{display:block}header button{display:block}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){nav a{transition:background .15s}}
+</style>
+</head>
+<body>
+<header><b>SoftDFT</b><span>Ising DFT and SC-iDFT documentation</span><button id="menu" aria-expanded="false" aria-controls="nav">Sections</button></header>
+<div class="wrap">
+<nav id="nav" aria-label="Sections">
+{{NAV}}
+</nav>
+<main id="main">
+<p class="pv">Preview of the Documenter.jl site built from <code>docs/src</code>. The published site on GitHub Pages has the same pages.</p>
+<div id="hero" class="hero">
+  <div>
+    <h1>SoftDFT and SoftMC</h1>
+    <p>Classical density functional theory for chain molecules whose segments change chemical state. Charge regulation, chain conformation and electrostatics, solved together.</p>
+    <p>From the grand potential to the line of Julia that evaluates it.</p>
+  </div>
+  <svg viewBox="0 0 420 300" role="img" aria-label="Weak polyacid brush: chains grafted to a wall, with charged segments in magenta and neutral segments in white, small ions around them">
+    <defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#22397a"/><stop offset="1" stop-color="#16295c"/></linearGradient></defs>
+    <rect x="0" y="0" width="34" height="300" fill="url(#w)"/>
+    <rect x="34" y="0" width="3" height="300" fill="#5a73b8"/>
+    <g id="chains"></g>
+    <g id="ions"></g>
+    <text x="48" y="292" fill="#c9d3ef" font-size="12" font-family="Red Hat Text,sans-serif">wall</text>
+    <text x="300" y="20" fill="#ff6fa3" font-size="12" font-family="Red Hat Text,sans-serif">charged segment</text>
+    <text x="300" y="36" fill="#e7ebf5" font-size="12" font-family="Red Hat Text,sans-serif">neutral segment</text>
+  </svg>
+</div>
+{{SECTIONS}}
+<div class="pager" id="pager"></div>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const secs=[...document.querySelectorAll('main section')];
+const links=[...document.querySelectorAll('nav a')];
+const nav=document.getElementById('nav'),menu=document.getElementById('menu'),hero=document.getElementById('hero'),pager=document.getElementById('pager');
+const ids=secs.map(s=>s.id);
+const title=id=>links.find(a=>a.dataset.p===id)?.textContent||'';
+function show(){
+  const h=location.hash.slice(1);
+  const id=ids.includes(h)?h:ids[0];
+  secs.forEach(s=>s.classList.toggle('on',s.id===id));
+  links.forEach(a=>a.classList.toggle('on',a.dataset.p===id));
+  hero.style.display=id===ids[0]?'':'none';
+  const i=ids.indexOf(id),prev=ids[i-1],next=ids[i+1];
+  pager.innerHTML=(prev?`<a href="#${prev}">← ${title(prev)}</a>`:'<span></span>')+(next?`<a href="#${next}">${title(next)} →</a>`:'');
+  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(o))});
+document.querySelectorAll('main table').forEach(t=>{const d=document.createElement('div');d.className='tbl';t.parentNode.insertBefore(d,t);d.appendChild(t)});
+document.querySelectorAll('main pre').forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent='Copy';b.addEventListener('click',()=>{navigator.clipboard?.writeText(p.querySelector('code')?.innerText||p.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Select and copy'})});p.appendChild(b)});
+function renderMath(){
+  if(!window.katex)return;
+  document.querySelectorAll('span.math').forEach(el=>{
+    const disp=el.classList.contains('display');
+    let tex=el.textContent.trim().replace(/^\\\(|\\\)$/g,'').replace(/^\\\[|\\\]$/g,'');
+    try{katex.render(tex,el,{displayMode:disp,throwOnError:false,strict:false})}catch(e){}
+  });
+}
+renderMath();
+// brush picture
+const NS='http://www.w3.org/2000/svg',g=document.getElementById('chains'),gi=document.getElementById('ions');
+const ys=[40,95,150,205,260];let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ys.forEach((y0,c)=>{let x=46,y=y0,ang=0;const pts=[];for(let k=0;k<12;k++){pts.push([x,y]);ang+=(rnd()-0.5)*1.2;ang=Math.max(-1,Math.min(1,ang));x+=20*Math.cos(ang);y+=20*Math.sin(ang)*0.8;}
+  const path=document.createElementNS(NS,'polyline');path.setAttribute('points',pts.map(p=>p.join(',')).join(' '));path.setAttribute('fill','none');path.setAttribute('stroke','#7f93cc');path.setAttribute('stroke-width','2');g.appendChild(path);
+  pts.forEach(([px,py],k)=>{const q=document.createElementNS(NS,'circle');q.setAttribute('cx',px);q.setAttribute('cy',py);q.setAttribute('r',9);const ch=(k+c)%2===1&&k>1;q.setAttribute('fill',ch?'#e0115f':'#e7ebf5');q.setAttribute('stroke','#0b1f4b');q.setAttribute('stroke-width','1.5');g.appendChild(q)});});
+for(let k=0;k<26;k++){const q=document.createElementNS(NS,'circle');q.setAttribute('cx',60+rnd()*350);q.setAttribute('cy',12+rnd()*276);q.setAttribute('r',3.5);q.setAttribute('fill',k%3?'#ffb3cf':'#9fb6f0');gi.appendChild(q)}
+show();
+}
+</script>
+</body>
+</html>

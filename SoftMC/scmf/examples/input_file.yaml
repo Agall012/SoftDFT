@@ -1,0 +1,75 @@
+# input.yaml
+procedure: iDFT
+
+geometry:
+  coordinate_system: Cartesian
+  dimensions: [30.0]
+  bin_width: [0.05]
+
+  external_field:
+    hard_walls:
+      dims: [1]
+    
+    charged_walls:
+      dims: [1]
+      charge: [0.0, -0.0]
+
+    sw_walls:
+      dims: [1]
+      monomers:
+        C:
+          energy: [[-0.25, -0.25]]
+          lambda: [[1.5, 1.5]]
+    
+species:
+  - sequence: "ABBBBBCDDDDBBBD"
+    concentration: 1e-6
+
+  - sequence: "c"
+    concentration: 0.01
+    adjustable: true
+
+  - sequence: "a"
+    density: 0.01
+    adjustable: true
+
+monomers:
+  A:
+    diameter: 0.7
+    valence: +1.0
+
+  B:
+    diameter: 0.7
+    valence: -1.0
+
+  C:
+    diameter: 0.7
+    valence: 0.0
+
+  D:
+    diameter: 0.7
+    valence: 0.0
+
+  c:
+    diameter: 0.7
+    valence: +1.0
+    
+  a:
+    diameter: 0.7
+    valence: -1.0
+
+
+system:
+  temperature: 298.15
+  dielectric_constant: 78.4
+
+numerical:
+  damping: 0.01
+  mixing_max: 0.005
+  tole: 1e-4
+
+model:
+  - ideal
+  - TPT1mfmt
+  - TPT1msa
+  - coul
