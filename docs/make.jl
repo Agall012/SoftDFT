@@ -25,6 +25,7 @@ const PAGES = [
         "Propagators and segment densities" => "theory/propagators.md",
         "Bulk thermodynamics (iLST)" => "theory/ilst.md",
         "Phase equilibria" => "theory/phase_equilibria.md",
+        "Long-range intrachain correlations (LRmsa)" => "theory/long_range.md",
         "Observables" => "theory/observables.md",
         "iDFT, PDFT and PMFT compared" => "theory/comparison.md",
         "Single-chain simulation and SC-iDFT" => "theory/scidft.md",
