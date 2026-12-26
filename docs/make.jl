@@ -52,6 +52,7 @@ makedocs(
         mathengine = Documenter.KaTeX(),
         edit_link = "main",
         assets = String[],
+        inventory_version = "0.1.0",
     ),
     pages = PAGES,
     checkdocs = :none,
